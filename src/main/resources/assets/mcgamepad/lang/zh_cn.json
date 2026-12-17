@@ -1,0 +1,22 @@
+{
+  "mcgamepad.mode.gamepad": "手柄模式",
+  "mcgamepad.mode.keyboard": "键鼠模式",
+  "hud.mcgamepad.action.jump": "跳跃",
+  "hud.mcgamepad.action.sneak": "潜行",
+  "hud.mcgamepad.action.attack": "攻击",
+  "hud.mcgamepad.action.use": "使用",
+  "hud.mcgamepad.action.inventory": "背包",
+  "hud.mcgamepad.action.drop": "丢弃",
+  "hud.mcgamepad.action.sprint": "冲刺",
+  "hud.mcgamepad.action.pause": "暂停",
+  "hud.mcgamepad.action.chat": "聊天",
+  "hud.mcgamepad.action.hotbar_prev": "上一格",
+  "hud.mcgamepad.action.hotbar_next": "下一格",
+  "hud.mcgamepad.ui.confirm": "确认",
+  "hud.mcgamepad.ui.back": "返回",
+  "hud.mcgamepad.ui.pick": "拿取/放置",
+  "hud.mcgamepad.ui.quick_move": "快速转移",
+  "hud.mcgamepad.ui.throw": "丢弃",
+  "hud.mcgamepad.ui.navigate": "移动选择",
+  "hud.mcgamepad.ui.chat_keyboard": "输入文字请用键盘"
+}

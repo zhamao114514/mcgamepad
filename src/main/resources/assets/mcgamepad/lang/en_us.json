@@ -1,0 +1,22 @@
+{
+  "mcgamepad.mode.gamepad": "Gamepad mode",
+  "mcgamepad.mode.keyboard": "Keyboard & mouse mode",
+  "hud.mcgamepad.action.jump": "Jump",
+  "hud.mcgamepad.action.sneak": "Sneak",
+  "hud.mcgamepad.action.attack": "Attack",
+  "hud.mcgamepad.action.use": "Use",
+  "hud.mcgamepad.action.inventory": "Inventory",
+  "hud.mcgamepad.action.drop": "Drop",
+  "hud.mcgamepad.action.sprint": "Sprint",
+  "hud.mcgamepad.action.pause": "Pause",
+  "hud.mcgamepad.action.chat": "Chat",
+  "hud.mcgamepad.action.hotbar_prev": "Prev Hotbar",
+  "hud.mcgamepad.action.hotbar_next": "Next Hotbar",
+  "hud.mcgamepad.ui.confirm": "Confirm",
+  "hud.mcgamepad.ui.back": "Back",
+  "hud.mcgamepad.ui.pick": "Take / Place",
+  "hud.mcgamepad.ui.quick_move": "Quick Move",
+  "hud.mcgamepad.ui.throw": "Drop",
+  "hud.mcgamepad.ui.navigate": "Navigate",
+  "hud.mcgamepad.ui.chat_keyboard": "Type with keyboard"
+}
