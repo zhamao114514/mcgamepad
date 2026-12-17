@@ -9,6 +9,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.ChatScreen;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -61,6 +62,10 @@ public final class GamepadHudOverlay implements IGuiOverlay {
         if (mc == null || config == null) {
             return;
         }
+        if (screen instanceof GamepadSettingsScreen) {
+            // 设置界面自己绘制焦点高亮与操作提示，避免与 HUD 提示重叠。
+            return;
+        }
 
         int guiWidth = mc.getWindow().getGuiScaledWidth();
         int guiHeight = mc.getWindow().getGuiScaledHeight();
@@ -102,6 +107,9 @@ public final class GamepadHudOverlay implements IGuiOverlay {
                     hints.add(new HintRenderer.Hint("b", tr("hud.mcgamepad.ui.back")));
                 }
                 hints.add(new HintRenderer.Hint("dpad", tr("hud.mcgamepad.ui.navigate")));
+                if (screen instanceof PauseScreen) {
+                    hints.add(new HintRenderer.Hint("back", tr("screen.mcgamepad.open")));
+                }
             }
         }
 

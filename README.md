@@ -19,6 +19,8 @@ Minecraft Java 版 **1.20.1 / Forge 47.x / Java 17** 的**纯客户端**手柄�
   X 打开背包、Y 丢弃、L3 冲刺开关、LB/RB 快捷栏、Back 聊天、Start 暂停。
 - **界面导航**：容器界面用方向键/左摇杆移动槽位，支持拿取/放置、快速移动、丢弃、关闭；
   设置等普通界面复用原版焦点导航，滑条支持左右调节；聊天可打开、发送与关闭。
+- **游戏内设置界面**：暂停菜单中的“手柄设置”按钮、手柄 Back 键（暂停界面）或键盘 F8 打开；
+  可调节灵敏度、死区、反转 Y、菜单重复延迟，并逐项重绑游戏动作按键；修改即时生效并自动保存。
 - **纯客户端**：没有服务端逻辑、没有自定义网络包；只调用原版客户端入口执行正常动作。
 
 ## 构建
@@ -33,12 +35,12 @@ Minecraft Java 版 **1.20.1 / Forge 47.x / Java 17** 的**纯客户端**手柄�
 bash gradlew build
 ```
 
-产物：`build/libs/mcgamepad-1.0.0.jar`。
+产物：`build/libs/mcgamepad-1.1.0.jar`。
 首次构建需要联网下载 Forge/Minecraft 依赖并建立 MCP 环境，耗时较长。
 
 ## 安装
 
-1. 将 `build/libs/mcgamepad-1.0.0.jar` 放入客户端 `mods/`（Forge 1.20.1）。
+1. 将 `build/libs/mcgamepad-1.1.0.jar` 放入客户端 `mods/`（Forge 1.20.1）。
 2. 连接手柄（Xbox、PlayStation、Switch Pro 等有标准映射的手柄）。
 3. 推动手柄即进入手柄模式；按键盘或移动鼠标会切回键鼠模式。
 4. 首次运行生成 `config/mcgamepad.json`。
@@ -75,8 +77,21 @@ bash gradlew build
 | 确认按钮 / 开关 | A（合成 Enter） |
 | 调节滑条 | 焦点在滑条上时按左 / 右 |
 | 返回上一级 | B / Start（合成 Esc） |
+| 打开手柄设置 | 暂停界面按 Back |
 
-## 配置（`config/mcgamepad.json`）
+## 游戏内设置界面与配置文件
+
+打开方式：
+
+- 游戏中打开暂停菜单，点击“手柄设置”按钮；
+- 手柄模式下在暂停界面按 Back（View）键；
+- 默认按键盘 **F8**（可在原版“控制 → 按键绑定 → 手柄适配”中修改）。
+
+参数页可以调节视角灵敏度、摇杆死区、界面死区、菜单重复间隔和反转 Y 轴；按键页可以逐项重新绑定游戏动作键。点击某个动作后按下新手柄按键即可绑定；与已有动作冲突时会自动交换两者绑定。按 Start 或 Esc 取消绑定，按 B 或 Esc 返回上一层。
+
+所有修改会立即生效并自动写入 `config/mcgamepad.json`。
+
+配置文件完整示例：
 
 ```json
 {
@@ -106,7 +121,7 @@ bash gradlew build
 - `driver`：`auto`（默认，SDL3 优先、失败回退 GLFW）、`sdl3`、`glfw`。
 - `lookSensitivity`：视角最大转速（度/秒）；手柄视角不依赖鼠标灵敏度。
 - 绑定值：`a,b,x,y,lb,rb,lt,rt,start,back,guide,l3,r3,dpad_up,dpad_down,dpad_left,dpad_right`。
-- 修改配置后重启客户端生效。
+- 手动编辑配置文件后需要重启客户端；通过游戏内设置界面修改则即时生效。
 
 ## SDL3 原生桥
 
@@ -197,6 +212,7 @@ src/main/resources/
   这些界面可用键鼠操作。
 - 打开背包使用原版 `InventoryScreen`；服务器控制背包时走原版 `sendOpenInventory()` 流程。
 - 冲刺是 L3 开关；切换输入模式或打开界面时会重置。
+- 设置界面的按键捕获中 Start 用于取消，不能直接选择 Start 作为绑定键；界面导航键位目前仍固定，设置界面只重绑游戏内动作键。
 
 ## 许可
 

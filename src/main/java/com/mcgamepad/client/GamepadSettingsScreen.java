@@ -198,9 +198,14 @@ public final class GamepadSettingsScreen extends Screen {
     }
 
     private void switchPage(Page newPage) {
-        this.page = newPage;
         this.captureAction = null;
-        this.rebuildWidgets();
+        if (this.minecraft != null) {
+            // 通过 setScreen 替换界面，避免在按钮点击回调中修改当前 children 列表。
+            this.minecraft.setScreen(new GamepadSettingsScreen(this.parent, newPage));
+        } else {
+            this.page = newPage;
+            this.rebuildWidgets();
+        }
     }
 
     private void resetDefaults() {
@@ -211,7 +216,11 @@ public final class GamepadSettingsScreen extends Screen {
         config.resetDefaults();
         config.save();
         this.captureAction = null;
-        this.rebuildWidgets();
+        if (this.minecraft != null) {
+            this.minecraft.setScreen(new GamepadSettingsScreen(this.parent, this.page));
+        } else {
+            this.rebuildWidgets();
+        }
     }
 
     private void beginCapture(GamepadAction action) {

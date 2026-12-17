@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.world.inventory.ClickType;
@@ -83,6 +84,8 @@ public final class ScreenNavigator {
 
         if (screen instanceof AbstractContainerScreen<?> container && mc.gameMode != null && mc.player != null) {
             tickContainer(mc, container, current, previous);
+        } else if (screen instanceof GamepadSettingsScreen settings && settings.isCapturing()) {
+            settings.handleGamepadCapture(current, previous);
         } else {
             tickGeneric(screen, current, previous);
         }
@@ -128,6 +131,14 @@ public final class ScreenNavigator {
     }
 
     private void tickGeneric(Screen screen, InputState current, InputState previous) {
+        if (screen instanceof PauseScreen && pressed(current, previous, Button.BACK)) {
+            if (ClientRuntime.config() != null) {
+                Minecraft.getInstance().setScreen(
+                        new GamepadSettingsScreen(screen, GamepadSettingsScreen.Page.PARAMS));
+            }
+            return;
+        }
+
         ensureInitialFocus(screen);
 
         if (screen.getFocused() instanceof AbstractSliderButton slider) {
