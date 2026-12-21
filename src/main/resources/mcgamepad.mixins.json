@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.mcgamepad.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "mcgamepad.refmap.json",
+  "mixins": [],
+  "client": [
+    "KeyboardInputMixin",
+    "MouseHandlerMixin",
+    "LocalPlayerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
